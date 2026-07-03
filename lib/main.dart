@@ -130,7 +130,7 @@ class _MyAppState extends State<MyApp> {
         ),
         colorSchemeSeed: FlutterFlowTheme.darkColorSchemeSeed,
       ),
-      themeMode: _themeMode,
+      themeMode: ThemeMode.light,
       routerConfig: _router,
     );
   }

@@ -212,7 +212,7 @@ class _RideItemWidgetState extends State<RideItemWidget> {
                                         ),
                                       ),
                                       Text(
-                                        dateTimeFormat("d/M h:mm a",
+                                        dateTimeFormat("d MMMM y - HH:mm",
                                             widget!.departuretime),
                                         maxLines: 1,
                                         style: FlutterFlowTheme.of(context)

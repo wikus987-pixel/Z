@@ -143,7 +143,7 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               builder: (context, params) => EditProfilePageWidget(
                 userID: params.getParam(
                   'userID',
-                  ParamType.SupabaseRow,
+                  ParamType.String,
                 ),
               ),
             ),

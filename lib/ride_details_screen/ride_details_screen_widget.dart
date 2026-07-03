@@ -380,7 +380,7 @@ stream: rideRowListStream(widget.selectedRide),
                                                                 : null;
 
                                                         return Text(
-                                                          'Departure Time:${dateTimeFormat("d/M h:mm a", widget!.selectedRide?.departureTime)}',
+                                                          'Departure Time:${dateTimeFormat("d MMMM y - HH:mm", widget!.selectedRide?.departureTime)}',
                                                           style: FlutterFlowTheme
                                                                   .of(context)
                                                               .bodyMedium
@@ -536,7 +536,7 @@ stream: rideRowListStream(widget.selectedRide),
 
                                                         return Text(
                                                           dateTimeFormat(
-                                                              "d/M h:mm a",
+                                                              "d MMMM y - HH:mm",
                                                               widget!
                                                                   .selectedRide!
                                                                   .arrivalTime!),

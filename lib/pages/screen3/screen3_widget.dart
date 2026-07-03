@@ -2446,11 +2446,6 @@ class _Screen3WidgetState extends State<Screen3Widget> {
                                                     List<UsersRow>
                                                         submitButtonUsersRowList =
                                                         snapshot.data!;
-                                                    // Return an empty Container when the item does not exist.
-                                                    if (snapshot
-                                                        .data!.isEmpty) {
-                                                      return Container();
-                                                    }
                                                     final submitButtonUsersRow =
                                                         submitButtonUsersRowList
                                                                 .isNotEmpty
@@ -2497,26 +2492,20 @@ class _Screen3WidgetState extends State<Screen3Widget> {
                                                               supaSerialize<
                                                                       DateTime>(
                                                                   getCurrentTimestamp),
-                                                          'AccHolderName': (_model
-                                                                      .accHolderNameInputFocusNode
-                                                                      ?.hasFocus ??
-                                                                  false)
-                                                              .toString(),
-                                                          'AccountNumber': (_model
-                                                                      .accNumberInputFocusNode
-                                                                      ?.hasFocus ??
-                                                                  false)
-                                                              .toString(),
+                                                          'AccHolderName': _model
+                                                              .accHolderNameInputTextController
+                                                              .text,
+                                                          'AccountNumber': _model
+                                                              .accNumberInputTextController
+                                                              .text,
                                                           'PaypalPayMeLink':
-                                                              (_model.textFieldFocusNode
-                                                                          ?.hasFocus ??
-                                                                      false)
-                                                                  .toString(),
+                                                              _model
+                                                                  .textController7
+                                                                  .text,
                                                           'VehicleRegistration':
-                                                              (_model.vehicleRegistrationFocusNode
-                                                                          ?.hasFocus ??
-                                                                      false)
-                                                                  .toString(),
+                                                              _model
+                                                                  .vehicleRegistrationTextController
+                                                                  .text,
                                                         });
                                                         ScaffoldMessenger.of(
                                                                 context)

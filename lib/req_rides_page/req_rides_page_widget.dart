@@ -273,7 +273,7 @@ class _ReqRidesPageWidgetState extends State<ReqRidesPageWidget> {
                                                 size: 20.0,
                                               ),
                                               label: dateTimeFormat(
-                                                  "M/d h:mm a",
+                                                  "d MMMM y - HH:mm",
                                                   columnReqRidesRow
                                                       ?.departureTime),
                                               value: functions.selecttoday(),

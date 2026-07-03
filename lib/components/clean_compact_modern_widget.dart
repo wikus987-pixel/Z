@@ -159,27 +159,35 @@ class _CleanCompactModernWidgetState extends State<CleanCompactModernWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  _model.foundUser = await VerifiedPaymentsTable().queryRows(
-                    queryFn: (q) => q,
-                  );
-                  if ((_model.foundUser != null &&
-                          (_model.foundUser)!.isNotEmpty) !=
-                      null) {
-                    await VerifiedPaymentsTable().update(
-                      data: {
-                        'Email': currentUserEmail,
-                      },
-                      matchingRows: (rows) => rows,
+                  final email = (_model.textFieldModel.inputTextController?.text ??
+                          '')
+                      .trim()
+                      .toLowerCase();
+                  if (email.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Please enter an email address.'),
+                      ),
                     );
-                    await UsersTable().insert({
-                      'IsSignupPaid': true,
-                      'uid': currentUserUid,
-                    });
+                    return;
+                  }
+
+                  await VerifiedPaymentsTable().insert({
+                    'email': email,
+                    'status': 'verified',
+                    'verified': true,
+                  });
+                  await UsersTable().update(
+                    data: {'IsSignupPaid': true},
+                    matchingRows: (rows) => rows.eq('email', email),
+                  );
+
+                  if (mounted) {
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          'Payment verified successfully!',
+                          '$email verified successfully!',
                           style: TextStyle(
                             color: FlutterFlowTheme.of(context).primaryText,
                           ),
@@ -189,8 +197,6 @@ class _CleanCompactModernWidgetState extends State<CleanCompactModernWidget> {
                       ),
                     );
                   }
-
-                  safeSetState(() {});
                 },
                 child: wrapWithModel(
                   model: _model.buttonModel,
