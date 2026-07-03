@@ -171,12 +171,32 @@ class _CleanCompactModernWidgetState extends State<CleanCompactModernWidget> {
                     );
                     return;
                   }
+                  final emailRegex =
+                      RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');
+                  if (!emailRegex.hasMatch(email)) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Please enter a valid email address.'),
+                      ),
+                    );
+                    return;
+                  }
 
-                  await VerifiedPaymentsTable().insert({
-                    'email': email,
-                    'status': 'verified',
-                    'verified': true,
-                  });
+                  final existing = await VerifiedPaymentsTable().queryRows(
+                    queryFn: (q) => q.eq('email', email),
+                  );
+                  if (existing.isEmpty) {
+                    await VerifiedPaymentsTable().insert({
+                      'email': email,
+                      'status': 'verified',
+                      'verified': true,
+                    });
+                  } else {
+                    await VerifiedPaymentsTable().update(
+                      data: {'status': 'verified', 'verified': true},
+                      matchingRows: (rows) => rows.eq('email', email),
+                    );
+                  }
                   await UsersTable().update(
                     data: {'IsSignupPaid': true},
                     matchingRows: (rows) => rows.eq('email', email),

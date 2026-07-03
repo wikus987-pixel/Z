@@ -37,6 +37,8 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
   bool _fieldsInitialised = false;
   bool _saving = false;
 
+  late final Future<List<UsersRow>> _userFuture;
+
   String get _targetUid =>
       (widget.userID != null && widget.userID!.isNotEmpty)
           ? widget.userID!
@@ -46,6 +48,8 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => EditProfilePageModel());
+    _userFuture = UsersTable()
+        .queryRows(queryFn: (q) => q.eq('uid', _targetUid).limit(1));
   }
 
   @override
@@ -191,8 +195,7 @@ class _EditProfilePageWidgetState extends State<EditProfilePageWidget> {
               ),
               Expanded(
                 child: FutureBuilder<List<UsersRow>>(
-                  future: UsersTable()
-                      .queryRows(queryFn: (q) => q.eq('uid', _targetUid).limit(1)),
+                  future: _userFuture,
                   builder: (context, userSnapshot) {
                     if (!userSnapshot.hasData) {
                       return const Center(child: CircularProgressIndicator());
