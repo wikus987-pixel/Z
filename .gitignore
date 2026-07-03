@@ -1,52 +1,147 @@
-# Sync .project/sourceTexts/ folder (source text files)
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.buildlog/
+.history
+.svn/
+migrate_working_dir/
 
-# Don't sync user-specific SQLite databases
-.project/*.sqlite
+# IntelliJ / Android Studio
+*.iml
+*.ipr
+*.iws
+.idea/
 
-# Don't sync SQLite auxiliary files
-.project/*.sqlite-wal
-.project/*.sqlite-shm
+# VS Code
+.vscode/
 
-# Don't sync temporary files
-.project/.temp/**
+# Flutter/Dart/Pub related
+**/doc/api/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+build/
+pubspec_overrides.yaml
 
-# Don't sync user-specific files
-.project/complete_drafts.txt
-.project/localProjectSettings.json
-.project/localProjectSwap.json
-copilot-messages.log
+# Android related
+**/android/**/gradle-wrapper.jar
+.gradle/
+**/android/.gradle/
+**/android/captures/
+**/android/gradlew
+**/android/gradlew.bat
+**/android/local.properties
+**/android/**/GeneratedPluginRegistrant.java
+**/android/key.properties
+*.jks
+*.keystore
+hs_err_pid*.log
+replay_pid*.log
+**/android/.kotlin/
 
-# Archive formats
+# iOS/macOS related
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/*sync/
+**/ios/**/.sconsign.dblite
+**/ios/**/.tags*
+**/ios/**/.vagrant/
+**/ios/**/DerivedData/
+**/ios/**/Icon?
+**/ios/**/Pods/
+**/ios/**/.symlinks/
+**/ios/**/profile
+**/ios/**/xcuserdata
+**/ios/.generated/
+**/ios/Flutter/.last_build_id
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+
+# Windows/Linux/macOS desktop ephemeral
+**/windows/flutter/ephemeral/
+**/linux/flutter/ephemeral/
+**/macos/Flutter/ephemeral/
+
+# Symbols
+app.*.symbols
+app.*.map.json
+
+# Coverage
+coverage/
+
+# AI agent workspace scaffolding (not part of the Flutter app)
+.adal/
+.agents/
+.bob/
+.claude/
+.codeartsdoer/
+.codebuddy/
+.codemaker/
+.codestudio/
+.commandcode/
+.continue/
+.cortex/
+.crush/
+.devin/
+.factory/
+.forge/
+.goose/
+.hermes/
+.inferencesh/
+.jazz/
+.junie/
+.kilocode/
+.kiro/
+.lingma/
+.mcpjam/
+.moxby/
+.mux/
+.neovate/
+.ona/
+.openhands/
+.pi/
+.pochi/
+.qoder/
+.qwen/
+.reasonix/
+.roo/
+.rovodev/
+.tabnine/
+.terramind/
+.tinycloud/
+.trae/
+.vibe/
+.windsurf/
+.zencoder/
+skills/
+.project/
+
+# Archives / binaries
 *.zip
 *.rar
 *.7z
 *.tar
 *.tar.gz
-*.tar.bz2
-*.tar.xz
-*.gz
-*.bz2
-*.xz
-
-# Windows executables and installers
 *.exe
 *.msi
-*.bat
-*.cmd
-*.com
-*.scr
 *.dll
-
-# macOS executables and disk images
 *.dmg
-*.pkg
-
-# Disk images and virtual machine files
-*.iso
-*.img
-*.vhd
-*.vmdk
-
-# System files
-.DS_Store
-.project/attachments/files/**

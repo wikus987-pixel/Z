@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Exec(rm)",
-      "Exec(cd)",
-      "Exec(flutter analyze)"
-    ]
-  }
-}
