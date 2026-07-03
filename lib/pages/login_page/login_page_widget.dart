@@ -248,9 +248,9 @@ class _LoginPageWidgetState extends State<LoginPageWidget>
                                                       tabAlignment:
                                                           TabAlignment.start,
                                                       labelColor:
-                                                          Color(0xFFFBF7F7),
+                                                          Color(0xFF4B39EF),
                                                       unselectedLabelColor:
-                                                          Color(0xFF040404),
+                                                          Color(0xFF57636C),
                                                       labelPadding:
                                                           EdgeInsetsDirectional
                                                               .fromSTEB(
