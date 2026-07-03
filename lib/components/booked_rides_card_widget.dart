@@ -171,7 +171,7 @@ class _BookedRidesCardWidgetState extends State<BookedRidesCardWidget> {
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                     Text(
-                                      'Departure Time:${dateTimeFormat("d/M h:mm a", columnRidesRow?.departureTime)}',
+                                      'Departure Time:${dateTimeFormat("d MMMM y - HH:mm", columnRidesRow?.departureTime)}',
                                       style: FlutterFlowTheme.of(context)
                                           .bodySmall
                                           .override(

@@ -159,27 +159,55 @@ class _CleanCompactModernWidgetState extends State<CleanCompactModernWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  _model.foundUser = await VerifiedPaymentsTable().queryRows(
-                    queryFn: (q) => q,
-                  );
-                  if ((_model.foundUser != null &&
-                          (_model.foundUser)!.isNotEmpty) !=
-                      null) {
-                    await VerifiedPaymentsTable().update(
-                      data: {
-                        'Email': currentUserEmail,
-                      },
-                      matchingRows: (rows) => rows,
+                  final email = (_model.textFieldModel.inputTextController?.text ??
+                          '')
+                      .trim()
+                      .toLowerCase();
+                  if (email.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Please enter an email address.'),
+                      ),
                     );
-                    await UsersTable().insert({
-                      'IsSignupPaid': true,
-                      'uid': currentUserUid,
+                    return;
+                  }
+                  final emailRegex =
+                      RegExp(r'^[\w.+-]+@[\w-]+\.[\w.-]+$');
+                  if (!emailRegex.hasMatch(email)) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Please enter a valid email address.'),
+                      ),
+                    );
+                    return;
+                  }
+
+                  final existing = await VerifiedPaymentsTable().queryRows(
+                    queryFn: (q) => q.eq('email', email),
+                  );
+                  if (existing.isEmpty) {
+                    await VerifiedPaymentsTable().insert({
+                      'email': email,
+                      'status': 'verified',
+                      'verified': true,
                     });
+                  } else {
+                    await VerifiedPaymentsTable().update(
+                      data: {'status': 'verified', 'verified': true},
+                      matchingRows: (rows) => rows.eq('email', email),
+                    );
+                  }
+                  await UsersTable().update(
+                    data: {'IsSignupPaid': true},
+                    matchingRows: (rows) => rows.eq('email', email),
+                  );
+
+                  if (mounted) {
                     Navigator.pop(context);
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          'Payment verified successfully!',
+                          '$email verified successfully!',
                           style: TextStyle(
                             color: FlutterFlowTheme.of(context).primaryText,
                           ),
@@ -189,8 +217,6 @@ class _CleanCompactModernWidgetState extends State<CleanCompactModernWidget> {
                       ),
                     );
                   }
-
-                  safeSetState(() {});
                 },
                 child: wrapWithModel(
                   model: _model.buttonModel,

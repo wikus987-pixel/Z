@@ -99,7 +99,7 @@ class _DatetimePickerWidgetState extends State<DatetimePickerWidget> {
                         ),
                   ),
                   Text(
-                    dateTimeFormat("d/M H:mm", widget!.value),
+                    dateTimeFormat("d MMMM y - HH:mm", widget!.value),
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
                           font: GoogleFonts.inter(
                             fontWeight: FontWeight.w500,

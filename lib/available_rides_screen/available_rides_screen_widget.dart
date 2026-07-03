@@ -204,6 +204,26 @@ class _AvailableRidesScreenWidgetState
   }
 }
 
+Color rideStatusColor(BuildContext context, String? status) {
+  switch ((status ?? '').toLowerCase()) {
+    case 'open':
+    case 'available':
+    case 'active':
+      return FlutterFlowTheme.of(context).success;
+    case 'booked':
+    case 'full':
+    case 'pending':
+      return FlutterFlowTheme.of(context).warning;
+    case 'completed':
+      return FlutterFlowTheme.of(context).primary;
+    case 'cancelled':
+    case 'canceled':
+      return FlutterFlowTheme.of(context).error;
+    default:
+      return FlutterFlowTheme.of(context).secondary;
+  }
+}
+
 class _RideListCard extends StatelessWidget {
   const _RideListCard({
     required this.ride,
@@ -271,7 +291,7 @@ class _RideListCard extends StatelessWidget {
                           ),
                           Text(
                             dateTimeFormat(
-                              'd/M h:mm a',
+                              'd MMMM y - HH:mm',
                               ride.departureTime,
                             ),
                             style: FlutterFlowTheme.of(context)
@@ -310,7 +330,7 @@ class _RideListCard extends StatelessWidget {
                           ),
                           Text(
                             dateTimeFormat(
-                              'd/M h:mm a',
+                              'd MMMM y - HH:mm',
                               ride.arrivalTime,
                             ),
                             textAlign: TextAlign.end,
@@ -357,7 +377,7 @@ class _RideListCard extends StatelessWidget {
                     ),
                     Container(
                       decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).success,
+                        color: rideStatusColor(context, ride.rideStatus),
                         borderRadius: BorderRadius.circular(9999.0),
                       ),
                       padding: const EdgeInsets.symmetric(
@@ -370,7 +390,7 @@ class _RideListCard extends StatelessWidget {
                               font: GoogleFonts.inter(
                                 fontWeight: FontWeight.bold,
                               ),
-                              color: FlutterFlowTheme.of(context).success,
+                              color: Colors.white,
                               fontWeight: FontWeight.bold,
                             ),
                       ),
