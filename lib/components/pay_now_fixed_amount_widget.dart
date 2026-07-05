@@ -3,6 +3,7 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/custom_functions.dart' as functions;
+import '/custom_code/actions/index.dart' as actions;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -76,26 +77,29 @@ class _PayNowFixedAmountWidgetState extends State<PayNowFixedAmountWidget> {
               ),
             );
           }
-          List<PendingPaymentsRow> buttonPendingPaymentsRowList =
-              snapshot.data!;
-
-          final buttonPendingPaymentsRow =
-              buttonPendingPaymentsRowList.isNotEmpty
-                  ? buttonPendingPaymentsRowList.first
-                  : null;
-
           return FFButtonWidget(
             onPressed: () async {
-              await PendingPaymentsTable().insert({
-                'id': buttonPendingPaymentsRow?.id,
-                'ride_reference': buttonPendingPaymentsRow?.rideReference,
-                'user_reference': buttonPendingPaymentsRow?.userReference,
-                'status': buttonPendingPaymentsRow?.status,
-                'seats_requested': buttonPendingPaymentsRow?.seatsRequested,
-                'BookedBy': buttonPendingPaymentsRow?.bookedBy,
-              });
-              await launchURL(
-                  'https://paypal.me/WikusKriel85/${functions.getPayPalAmountInDollar(widget!.parameter1, widget!.parameter2?.toString())}');
+              final usdAmount = double.tryParse(
+                    functions.getPayPalAmountInDollar(
+                          widget!.parameter1,
+                          widget!.parameter2?.toString(),
+                        ) ??
+                        '0.00',
+                  ) ??
+                  0.0;
+              final paid = await actions.payWithPaypal(
+                context,
+                usdAmount,
+                'RideShare payment',
+              );
+              if (!paid) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content:
+                        Text('Payment was not completed. Please try again.'),
+                  ),
+                );
+              }
             },
             text: 'Pay Now',
             options: FFButtonOptions(
