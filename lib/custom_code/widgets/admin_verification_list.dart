@@ -77,23 +77,36 @@ class _AdminVerificationListState extends State<AdminVerificationList> {
                         style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.green),
                         onPressed: () async {
-                          // 1. Add to verified_payments
-                          await VerifiedPaymentsTable().insert({
-                            'email': email.toLowerCase().trim(),
-                            'status': 'verified',
-                          });
+                          try {
+                            // 1. Add to verified_payments
+                            await VerifiedPaymentsTable().insert({
+                              'Email': email.toLowerCase().trim(),
+                              'verified': true,
+                            });
 
-                          // 2. Mark user as paid
-                          await UsersTable().update(
-                            data: {'IsSignupPaid': true},
-                            matchingRows: (q) => q.eq('uid', userUid),
-                          );
+                            // 2. Mark user as paid
+                            await UsersTable().update(
+                              data: {'IsSignupPaid': true},
+                              matchingRows: (q) => q.eq('uid', userUid),
+                            );
+                          } catch (e) {
+                            if (mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                    content:
+                                        Text('Could not verify $email: $e')),
+                              );
+                            }
+                            return;
+                          }
 
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                                content:
-                                    Text('$email verified successfully!')),
-                          );
+                          if (mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content:
+                                      Text('$email verified successfully!')),
+                            );
+                          }
 
                           setState(() {});
                         },

@@ -122,7 +122,12 @@ class _AvailableRidesScreenWidgetState
                         );
                       }
 
-                      final rides = snapshot.data!;
+                      final rides = snapshot.data!.where((ride) {
+                        final status = (ride.rideStatus ?? '').toLowerCase();
+                        return status != 'completed' &&
+                            status != 'cancelled' &&
+                            status != 'canceled';
+                      }).toList();
 
                       if (rides.isEmpty) {
                         return Center(

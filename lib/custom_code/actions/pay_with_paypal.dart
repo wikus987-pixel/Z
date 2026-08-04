@@ -11,12 +11,12 @@ import 'package:flutter/material.dart';
 import 'dart:async';
 import 'package:flutter_paypal_payment/flutter_paypal_payment.dart';
 
-// PayPal Sandbox REST API credentials for the "RideShare" app.
+// PayPal LIVE REST API credentials for the "RideShare" app.
 //
-// NOTE: this package requires the client id + secret inside the app. That is
-// acceptable for SANDBOX testing. Before going LIVE, move the secret to a
-// server and never ship it inside the APK.
-const String kPaypalSandboxMode = 'sandbox';
+// NOTE: this package requires the client id + secret inside the app, so they
+// ship inside the APK and can be extracted. Rotate this secret regularly and,
+// ideally, move order creation/capture to a server before scaling up.
+const bool kPaypalUseSandbox = false;
 const String kPaypalClientId =
     'AW9m1uo9cdFCM2BznfNSKn6D5JBWn2l5IWnk4uDIfN1VE0BnCsNEDrjHWMDOjr7Dxs12V8HrKgFQAsNK';
 const String kPaypalSecret =
@@ -45,7 +45,7 @@ Future<bool> payWithPaypal(
   Navigator.of(context).push(
     MaterialPageRoute(
       builder: (BuildContext context) => PaypalCheckoutView(
-        sandboxMode: true,
+        sandboxMode: kPaypalUseSandbox,
         clientId: kPaypalClientId,
         secretKey: kPaypalSecret,
         transactions: [

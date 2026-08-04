@@ -182,25 +182,35 @@ class _CleanCompactModernWidgetState extends State<CleanCompactModernWidget> {
                     return;
                   }
 
-                  final existing = await VerifiedPaymentsTable().queryRows(
-                    queryFn: (q) => q.eq('email', email),
-                  );
-                  if (existing.isEmpty) {
-                    await VerifiedPaymentsTable().insert({
-                      'email': email,
-                      'status': 'verified',
-                      'verified': true,
-                    });
-                  } else {
-                    await VerifiedPaymentsTable().update(
-                      data: {'status': 'verified', 'verified': true},
+                  try {
+                    final existing = await VerifiedPaymentsTable().queryRows(
+                      queryFn: (q) => q.eq('Email', email),
+                    );
+                    if (existing.isEmpty) {
+                      await VerifiedPaymentsTable().insert({
+                        'Email': email,
+                        'verified': true,
+                      });
+                    } else {
+                      await VerifiedPaymentsTable().update(
+                        data: {'verified': true},
+                        matchingRows: (rows) => rows.eq('Email', email),
+                      );
+                    }
+                    await UsersTable().update(
+                      data: {'IsSignupPaid': true},
                       matchingRows: (rows) => rows.eq('email', email),
                     );
+                  } catch (e) {
+                    if (mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Could not verify $email: $e'),
+                        ),
+                      );
+                    }
+                    return;
                   }
-                  await UsersTable().update(
-                    data: {'IsSignupPaid': true},
-                    matchingRows: (rows) => rows.eq('email', email),
-                  );
 
                   if (mounted) {
                     Navigator.pop(context);
